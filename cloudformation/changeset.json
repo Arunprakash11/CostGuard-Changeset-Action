@@ -1,0 +1,108 @@
+{
+  "ChangeSetName": "my-stack-changeset-v2",
+  "ChangeSetId": "arn:aws:cloudformation:us-east-1:123456789012:changeSet/my-stack-changeset-v2/abc123-def456",
+  "StackId": "arn:aws:cloudformation:us-east-1:123456789012:stack/my-app-stack/xyz789",
+  "StackName": "my-app-stack",
+  "Description": "Update EC2 instance type and add S3 bucket",
+  "Parameters": [
+    {
+      "ParameterKey": "InstanceType",
+      "ParameterValue": "t3.medium"
+    },
+    {
+      "ParameterKey": "Environment",
+      "ParameterValue": "production"
+    }
+  ],
+  "CreationTime": "2026-03-12T10:30:00.000Z",
+  "ExecutionStatus": "AVAILABLE",
+  "Status": "CREATE_COMPLETE",
+  "StatusReason": "Complete",
+  "Capabilities": ["CAPABILITY_IAM", "CAPABILITY_NAMED_IAM"],
+  "Changes": [
+    {
+      "Type": "Resource",
+      "ResourceChange": {
+        "Action": "Modify",
+        "LogicalResourceId": "WebServerInstance",
+        "PhysicalResourceId": "i-0abcd1234efgh5678",
+        "ResourceType": "AWS::EC2::Instance",
+        "Replacement": "True",
+        "Scope": ["Properties"],
+        "Details": [
+          {
+            "Target": {
+              "Attribute": "Properties",
+              "Name": "InstanceType",
+              "RequiresRecreation": "Always"
+            },
+            "Evaluation": "Static",
+            "ChangeSource": "DirectModification"
+          }
+        ]
+      }
+    },
+    {
+      "Type": "Resource",
+      "ResourceChange": {
+        "Action": "Add",
+        "LogicalResourceId": "AppS3Bucket",
+        "ResourceType": "AWS::S3::Bucket",
+        "Replacement": "False",
+        "Scope": [],
+        "Details": []
+      }
+    },
+    {
+      "Type": "Resource",
+      "ResourceChange": {
+        "Action": "Modify",
+        "LogicalResourceId": "AppSecurityGroup",
+        "PhysicalResourceId": "sg-0abc123def456789",
+        "ResourceType": "AWS::EC2::SecurityGroup",
+        "Replacement": "False",
+        "Scope": ["Properties"],
+        "Details": [
+          {
+            "Target": {
+              "Attribute": "Properties",
+              "Name": "SecurityGroupIngress",
+              "RequiresRecreation": "Never"
+            },
+            "Evaluation": "Static",
+            "ChangeSource": "DirectModification"
+          }
+        ]
+      }
+    },
+    {
+      "Type": "Resource",
+      "ResourceChange": {
+        "Action": "Remove",
+        "LogicalResourceId": "OldLambdaFunction",
+        "PhysicalResourceId": "my-app-stack-OldLambdaFunction-XXXX",
+        "ResourceType": "AWS::Lambda::Function",
+        "Replacement": "False",
+        "Scope": [],
+        "Details": []
+      }
+    }
+  ],
+  "Tags": [
+    {
+      "Key": "Project",
+      "Value": "MyApp"
+    },
+    {
+      "Key": "Owner",
+      "Value": "devops-team"
+    }
+  ],
+  "RollbackConfiguration": {
+    "RollbackTriggers": [],
+    "MonitoringTimeInMinutes": 0
+  },
+  "NotificationARNs": [
+    "arn:aws:sns:us-east-1:123456789012:cloudformation-alerts"
+  ]
+}
