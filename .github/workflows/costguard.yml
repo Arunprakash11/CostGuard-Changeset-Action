@@ -27,5 +27,6 @@ jobs:
         with:
           plan-path: cloudformation/changeset.json
           api-key: ${{ secrets.COSTGUARD_API_KEY }}
-          api-url: ${{ secrets.COSTGUARD_API_URL }}
           budget-code: ${{ secrets.COSTGUARD_BUDGET_CODE }}
+          api-url: ${{ secrets.COSTGUARD_API_URL }}
+          
