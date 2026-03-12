@@ -1,0 +1,30 @@
+name: CostGuard
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  cost-review:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+
+      - name: Verify ChangeSet File
+        run: |
+          echo "Checking changeset path..."
+          ls -l cloudformation/
+          cat cloudformation/changeset.json
+
+      - name: Run CostGuard Analysis
+        uses: buddypracticerepo1-stack/costguard-action@v1
+        with:
+          changeset-path: cloudformation/changeset.json
+          api-key: ${{ secrets.COSTGUARD_API_KEY }}
+          budget-code: ${{ secrets.COSTGUARD_BUDGET_CODE }}
